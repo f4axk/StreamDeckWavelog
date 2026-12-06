@@ -1,2 +1,3 @@
-com.f4axk.wavelog-qso.sdPlugin/bin/*.js linguist-vendored=false linguist-generated=false linguist-detectable=true
+com.f4axk.wavelog-qso.sdPlugin/bin/plugin.js linguist-vendored=false linguist-generated=false linguist-detectable=true
+
 
