@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head lang="fr">
+	<meta charset="utf-8" />
+	<script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+</head>
+<body>
+	<sdpi-item label="Langue / Language" data-t="lang">
+		<sdpi-select setting="lang" default="auto">
+			<option value="auto">Automatique / Automatic</option>
+			<option value="fr">Français</option>
+			<option value="en">English</option>
+		</sdpi-select>
+	</sdpi-item>
+	<sdpi-item label="URL Wavelog" data-t="url">
+		<sdpi-textfield setting="url" placeholder="https://log.exemple.fr"></sdpi-textfield>
+	</sdpi-item>
+	<sdpi-item label="Token / clé API" data-t="token">
+		<sdpi-password setting="token"></sdpi-password>
+	</sdpi-item>
+	<sdpi-item label="Rafraîch. (s)" data-t="refresh">
+		<sdpi-textfield setting="refresh" placeholder="60"></sdpi-textfield>
+	</sdpi-item>
+	<sdpi-item label="Taille (px)" data-t="size">
+		<sdpi-range setting="fontSize" min="12" max="18" step="1" default="14" showlabels></sdpi-range>
+	</sdpi-item>
+	<sdpi-item label="Couleur" data-t="color">
+		<sdpi-color setting="color" default="#ffffff"></sdpi-color>
+	</sdpi-item>
+	<sdpi-item label="Bande" data-t="band">
+		<sdpi-checkbox setting="showBand" label="Bande du dernier QSO (période Jour)" data-t="bandCb"></sdpi-checkbox>
+	</sdpi-item>
+	<sdpi-item label="Position bande" data-t="bandPos">
+		<sdpi-select setting="bandPos" default="right">
+			<option value="right">Haut droite / Top right</option>
+			<option value="left">Haut gauche / Top left</option>
+		</sdpi-select>
+	</sdpi-item>
+	<sdpi-item label="Couleur bande" data-t="bandColor">
+		<sdpi-color setting="bandColor" default="#4db3ff"></sdpi-color>
+	</sdpi-item>
+	<sdpi-item label="Heure" data-t="time">
+		<sdpi-checkbox setting="showTime" label="Heure du dernier QSO (opposée à la bande)" data-t="timeCb"></sdpi-checkbox>
+	</sdpi-item>
+	<sdpi-item label="Couleur heure" data-t="timeColor">
+		<sdpi-color setting="timeColor" default="#ffffff"></sdpi-color>
+	</sdpi-item>
+	<sdpi-item label="Depuis" data-t="since">
+		<sdpi-checkbox setting="showIdle" label="« Depuis … » si 0 QSO aujourd'hui" data-t="sinceCb"></sdpi-checkbox>
+	</sdpi-item>
+	<sdpi-item label="Couleur depuis" data-t="sinceColor">
+		<sdpi-color setting="idleColor" default="#ffb74d"></sdpi-color>
+	</sdpi-item>
+
+	<script>
+		// Libellés de l'inspecteur : français / English (choix « Langue » ou langue de Stream Deck)
+		var TR = {
+			fr: {
+				lang: "Langue / Language", url: "URL Wavelog", token: "Token / clé API", refresh: "Rafraîch. (s)",
+				size: "Taille (px)", color: "Couleur", band: "Bande", bandCb: "Bande du dernier QSO (période Jour)",
+				bandPos: "Position bande", bandColor: "Couleur bande", time: "Heure",
+				timeCb: "Heure du dernier QSO (opposée à la bande)", timeColor: "Couleur heure", since: "Depuis",
+				sinceCb: "« Depuis … » si 0 QSO aujourd'hui", sinceColor: "Couleur depuis"
+			},
+			en: {
+				lang: "Langue / Language", url: "Wavelog URL", token: "Token / API key", refresh: "Refresh (s)",
+				size: "Size (px)", color: "Color", band: "Band", bandCb: "Band of the last QSO (Day period)",
+				bandPos: "Band position", bandColor: "Band color", time: "Time",
+				timeCb: "Time of the last QSO (opposite the band)", timeColor: "Time color", since: "Since",
+				sinceCb: "“Since …” when 0 QSO today", sinceColor: "Since color"
+			}
+		};
+		var appLang = /^fr/i.test(navigator.language || "") ? "fr" : "en";
+
+		function resolve(v) { return v === "fr" || v === "en" ? v : appLang; }
+
+		// Remarque : sdpi-components met à jour la propriété « label » avec setAttribute, mais ne redessine
+		// pas le texte tout seul ; requestUpdate() force le nouvel affichage.
+		var lastLang = null;
+		function apply(v) {
+			var lang = resolve(v);
+			if (lang === lastLang) return;
+			lastLang = lang;
+			var L = TR[lang];
+			document.querySelectorAll("[data-t]").forEach(function (el) {
+				var t = L[el.getAttribute("data-t")];
+				if (!t) return;
+				el.setAttribute("label", t);
+				if (typeof el.requestUpdate === "function") el.requestUpdate();
+			});
+		}
+
+		document.addEventListener("DOMContentLoaded", function () {
+			var sel = document.querySelector('sdpi-select[setting="lang"]');
+			apply("auto");
+			if (sel) {
+				// changement de la liste « Langue / Language » (événement de sdpi-components + sécurité par sondage)
+				sel.addEventListener("valuechange", function () { apply(sel.value); });
+				sel.addEventListener("change", function () { apply(sel.value); });
+				setInterval(function () { apply(sel.value); }, 300);
+			}
+			try { // langue de l'application Stream Deck, si disponible
+				SDPIComponents.streamDeckClient.getConnectionInfo().then(function (c) {
+					var l = c && c.info && c.info.application && c.info.application.language;
+					if (l) { appLang = /^fr/i.test(l) ? "fr" : "en"; lastLang = null; apply(sel ? sel.value : "auto"); }
+				}).catch(function () {});
+			} catch (e) { /* on garde la langue du navigateur */ }
+		});
+	</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+	"Name": "Wavelog QSO",
+	"Description": "Affiche le nombre de QSO de votre serveur Wavelog sur une touche, une molette ou l’afficheur tactile.\nURL Wavelog : serveur distant ou local.\nClé API : token fourni par Wavelog (droits statistic:read et qso:read).\nRafraîchissement : délai en secondes.\nTaille (12 à 18 px) et couleur d’affichage au choix.\nTouche : appuis successifs = jour, mois, année, total.\nAppui long : ouvre Wavelog dans le navigateur.\nMolette : appui = ouvre Wavelog dans le navigateur ; rotation = change la période affichée (jour, mois, année, total).\nAfficheur tactile : toucher = rafraîchit le compteur.\nOptions : bande et heure du dernier QSO (période Jour) ; « Depuis… » quand le compteur du jour est à 0 ; couleurs au choix.\nLangue : automatique, français ou English.",
+	"com.f4axk.wavelog-qso.today": {
+		"Name": "QSO du jour",
+		"Tooltip": "Nombre de QSO du jour (Wavelog).",
+		"Encoder": {
+			"TriggerDescription": {
+				"Push": "Ouvrir Wavelog",
+				"Rotate": "Jour / Mois / Année / Total",
+				"Touch": "Rafraîchir"
+			}
+		}
+	}
+}

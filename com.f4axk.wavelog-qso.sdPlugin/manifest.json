@@ -1,0 +1,57 @@
+{
+	"Name": "Wavelog QSO",
+	"Version": "0.1.1.1",
+	"Author": "F4AXK",
+	"Actions": [
+		{
+			"Name": "QSO today",
+			"UUID": "com.f4axk.wavelog-qso.today",
+			"Icon": "imgs/actions/qso/icon",
+			"Tooltip": "Number of QSOs today (Wavelog).",
+			"PropertyInspectorPath": "ui/qso-today.html",
+			"Controllers": [
+				"Keypad",
+				"Encoder"
+			],
+			"Encoder": {
+				"layout": "layouts/qso.json",
+				"TriggerDescription": {
+					"Push": "Open Wavelog",
+					"Rotate": "Day / Month / Year / Total",
+					"Touch": "Refresh"
+				}
+			},
+			"States": [
+				{
+					"Image": "imgs/actions/qso/key",
+					"TitleAlignment": "middle",
+					"ShowTitle": false
+				}
+			]
+		}
+	],
+	"Category": "Wavelog QSO",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Description": "Shows the number of QSOs from your Wavelog server on a key, a dial or the touch strip.\nWavelog URL: remote or local server.\nAPI key: token provided by Wavelog (statistic:read and qso:read scopes).\nRefresh: interval in seconds.\nDisplay size (12 to 18 px) and color of your choice.\nKey: successive presses = day, month, year, total.\nLong press: opens Wavelog in the browser.\nDial: press = opens Wavelog in the browser; rotation = changes the displayed period (day, month, year, total).\nTouch strip: touch = refreshes the counter.\nOptions: band and time of the last QSO (Day period); “Since…” when today’s count is 0; colors of your choice.\nLanguage: automatic, French or English.",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		},
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "24",
+		"Debug": "enabled"
+	},
+	"UUID": "com.f4axk.wavelog-qso"
+}
