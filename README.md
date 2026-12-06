@@ -1,5 +1,5 @@
 
-# StreamDeckWavelog <a href="[https://exemple.fr](https://github.com/f4axk/StreamDeckWavelog/tags)">Releases</a><BR>
+# StreamDeckWavelog <a href="https:https://github.com/f4axk/StreamDeckWavelog/tags">Releases</a><BR>
 Plugin Stream Deck: Affiche en direct les infos des QSO de votre log Wavelog ect.....<BR>
 Stream Deck plugin: Displays live QSO information from your Wavelog log (and more).<BR>
 
